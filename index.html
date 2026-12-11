@@ -77,7 +77,6 @@ body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:95px}
 <div class="list" id="list"></div>
 <button class="add-btn" onclick="showAdd()">+ 🎁 اعرض دوا عندك مجاناً</button>
 </div>
-
 <div id="addPage" style="display:none">
 <div class="top"><h1>+ 🎁 اعرض دوا مجاناً</h1><p>ربنا يجعله في ميزان حسناتك ❤️</p></div>
 <div class="form">
@@ -98,26 +97,23 @@ body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:95px}
 <button onclick="showHome()" style="background:#222;color:#fff;margin-top:8px">رجوع</button>
 </div>
 </div>
-
 <div class="bottom">
 <div onclick="showHome()" id="navHome" class="active">🏠<br>الرئيسية</div>
 <div onclick="showAdd()" id="navAdd">➕<br>اعرض دوا</div>
 <div onclick="alert('لو محتاج دوا مش لاقيه، انشر في قسم محتاج دوا، وهنبعت تنبيه للي عنده 🙏🔔')">🔔<br>نبّهني</div>
 </div>
-
 <script>
-const SUPABASE_URL = "https://gtyxlymbsmkqjowxaqk.supabase.co";
-const SUPABASE_KEY = "PUT_YOUR_ANON_KEY_HERE";
+const SUPABASE_URL = "https://tdljvjsxpsdfdolxtqsd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_lWwkWiQ-NNRbXx1ZVTWzUw_EyYmPI6L";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let items = [];
 let favs = JSON.parse(localStorage.getItem('dawaya_fav')||'[]');
 let photoData='';
 let tab='have', gov='الكل';
-
 async function loadItems(){
   document.getElementById('liveStatus').innerText = '⏳ جاري تحميل الأدوية الحقيقية...';
   let {data, error} = await supabaseClient.from('dawaya').select('*').order('created_at',{ascending:false});
-  if(error){ document.getElementById('liveStatus').innerText = '🔴 مش متصل - راجع مفتاح Supabase'; document.getElementById('list').innerHTML="<p style='text-align:center'>مش قادر أوصل للسيرفر، راجع الـ KEY</p>"; return; }
+  if(error){ document.getElementById('liveStatus').innerText = '🔴 مش متصل - '+error.message; return; }
   items = data || [];
   document.getElementById('liveStatus').innerText = '🟢 متصل حي - كل الأدوية حقيقية - '+items.length+' دوا';
   showList();
@@ -189,7 +185,6 @@ async function addItem(){
   let {error}=await supabaseClient.from('dawaya').insert([{type,name,alt,qty,dose,exp,gov:govv,area,phone,notes,emergency,delivery,photo:photoData,stars:0,helper:'أنت'}]);
   if(error){alert('في مشكلة: '+error.message);return;}
   showHome();setTab(type);loadItems();alert('🎉 برافو! ساعدت حد ❤️🎁 اتنشر مجاناً وحقيقي لكل الناس');
-  if(type==='need') alert('🔔 هننبهك أول ما حد يعرض الدوا ده!');
 }
 function showAdd(){document.getElementById('homePage').style.display='none';document.getElementById('addPage').style.display='block';document.getElementById('navHome').classList.remove('active');document.getElementById('navAdd').classList.add('active');}
 function showHome(){document.getElementById('addPage').style.display='none';document.getElementById('homePage').style.display='block';document.getElementById('navAdd').classList.remove('active');document.getElementById('navHome').classList.add('active');showList();}
@@ -198,4 +193,4 @@ supabaseClient.channel('dawaya-live').on('postgres_changes',{event:'*',schema:'p
 setInterval(loadItems, 15000);
 </script>
 </body>
-  </html>
+</html>
